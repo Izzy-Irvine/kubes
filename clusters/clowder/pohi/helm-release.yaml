@@ -11,7 +11,7 @@ spec:
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: versitygw
+  name: pohi-s3
   namespace: pohi
 spec:
   interval: 1h
@@ -23,6 +23,7 @@ spec:
         kind: HelmRepository
         name: versitygw
   values:
+    fullnameOverride: pohi-s3
     # Pinned image; the chart defaults to `latest`, which is not reproducible.
     image:
       repository: ghcr.io/versity/versitygw
