@@ -1,0 +1,17 @@
+# 300Gi of POSIX object data on Longhorn (2 replicas via the `longhorn`
+# StorageClass). `allowVolumeExpansion: true` on that class makes later
+# growth a PVC resize (`kubectl patch pvc ...`) plus a pod restart; see the
+# runbook in the HelmRelease values comments. The `default` recurring-job
+# group picks this up for the daily backup to the Pi.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pohi-data
+  namespace: pohi
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 300Gi

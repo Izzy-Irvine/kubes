@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: versitygw
+  namespace: pohi
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: versitygw
+      port:
+        name: s3-api
+  tls:
+    - hosts:
+        - pohi

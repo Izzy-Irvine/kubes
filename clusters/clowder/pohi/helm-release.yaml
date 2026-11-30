@@ -1,0 +1,68 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: versitygw
+  namespace: pohi
+spec:
+  interval: 1h
+  type: oci
+  url: oci://ghcr.io/versity/versitygw/charts/versitygw
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: versitygw
+  namespace: pohi
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: versitygw
+      version: 0.4.13
+      sourceRef:
+        kind: HelmRepository
+        name: versitygw
+  values:
+    # Pinned image; the chart defaults to `latest`, which is not reproducible.
+    image:
+      repository: ghcr.io/versity/versitygw
+      tag: v1.11.0
+      pullPolicy: IfNotPresent
+    # POSIX backend is RWO-only, so one replica with Recreate; RollingUpdate
+    # can deadlock waiting for the RWO volume to detach. Matches the
+    # rapid-recovery (not HA) SLA: pod reschedules, Longhorn keeps 2 replicas.
+    replicaCount: 1
+    strategy:
+      type: Recreate
+    auth:
+      existingSecret: versitygw-creds
+    gateway:
+      backend:
+        type: posix
+        args: /mnt/data
+      port: 7070
+      region: us-east-1
+    # Single user, single bucket (`pohi`, created via the S3 API). IAM,
+    # Admin API and WebUI stay off: minimal attack surface for a Tailscale-
+    # only deployment. Enable if browser/user management is needed later.
+    iam:
+      enabled: false
+    admin:
+      enabled: false
+    webui:
+      enabled: false
+    website:
+      enabled: false
+    # Pre-created PVC in pvc.yaml; the chart would otherwise create its own.
+    persistence:
+      enabled: true
+      create: false
+      claimName: pohi-data
+      accessMode: ReadWriteOnce
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 2Gi
