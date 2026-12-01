@@ -6,8 +6,8 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: pohi-data
-  namespace: pohi
+  name: s3-data
+  namespace: s3
 spec:
   accessModes:
     - ReadWriteOnce

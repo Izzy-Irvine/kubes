@@ -1,15 +1,15 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: pohi-s3
-  namespace: pohi
+  name: s3
+  namespace: s3
 spec:
   ingressClassName: tailscale
   defaultBackend:
     service:
-      name: pohi-s3
+      name: s3
       port:
         name: s3-api
   tls:
     - hosts:
-        - pohi-s3
+        - s3

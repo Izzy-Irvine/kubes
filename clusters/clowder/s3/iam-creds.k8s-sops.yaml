@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: s3-iam-creds
+    namespace: s3
+type: Opaque
+stringData:
+    pohiStalwartAccessKey: ENC[AES256_GCM,data:c9l0xkyeTnvxgQxHKw==,iv:6F/TH3cGvHxnxgPvw+1eFuadv8jy73YineO1DI4Ti98=,tag:XDQOoiA6LXi2gsGBX7RffQ==,type:str]
+    pohiStalwartSecretKey: ENC[AES256_GCM,data:y71v+lK+hULNyYBYkl7PsEkHeB0L8wEHgwPxpDmiG3/Bgc/+6Zavs8AQs5o=,iv:7ItGuj3HNuJb6ygQxxuFXLbgCSC32FLCTwRWEATNZcM=,tag:CRhHQIFTVyuLWe0FufSGFg==,type:str]
+    pohiOpencloudAccessKey: ENC[AES256_GCM,data:VL6St+h6CkZPQYFmG48=,iv:rNp92oGL2DCi1KOpaWeqUIbMpXtRrT4U3WJ/yD+iZm4=,tag:+Ad8qMFjSQBP+U7pZKbptA==,type:str]
+    pohiOpencloudSecretKey: ENC[AES256_GCM,data:UAoU0tjl7wNC0w7gw9S8Hh4dPHDHoOTJDK+YgVU5ZzF8uPopCoteTNMo7TU=,iv:XyRZVqJmEBHxDjS+G6CoGZgiVbTVCVDGMAbBvFIw1ts=,tag:Ock3JoVk9+smwCAlqqVzdw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBWTFN4WUxjSVJLQnJIS2Jm
+            Mjh6S25raDVoeFZsZ1gxNEhocWhlMFZCVW00CkNtSlorTDU4eWswNHE2aTE4dDBJ
+            Nk5JL2ppa2I5TnVlcVZuZ1JtbjBEUjQKLS0tIFY4b0pxRXRYOXg1K3A0MHJEWDNE
+            SjBIYU04Qnd6OTRSVDVUaEtJMTRvT0UKyfVvS5E2MPSQDdBRosdEb9An/vsfaxKO
+            t9FxqwhwW1GceAAnAOZhcxYWcwyZydHQnWl4c/QdwGUXr+eorH38VA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1lyeweegkthnfzggpruszm3ru80mrm5zy6w6rnkux0r6apr42cfpssnp3p8
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-01T03:23:52Z"
+    mac: ENC[AES256_GCM,data:1QdSRcqy7VsIOr8kma4B9jtBqR/VsJeueI75jSPZu+Hs7EwdWtNTDypxrzvmmUO/YlHxMIj+sYyMCUYCiOnB+2Zjupo1IeJo7o8bOBgRsBfvRnswcziLhxjGPUDKfDHqaSWwePJB3m94mYHSBvLqrCCUGrgOZs8FtHJBo5lQEhM=,iv:vSfZIa3V8S6E6t6q4hOzim1yqG25djZt0caf+c0xYRQ=,tag:npW7ESWeyhX8Z/zIEAJfHg==,type:str]
+    version: 3.13.3
