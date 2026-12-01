@@ -1,0 +1,39 @@
+# Tailnet-only S3. The public Gateway / L4 LB have no listener for this
+# service, but Cilium would still allow any cluster pod (ClusterIP
+# 10.106.87.133:7070) without this policy. Default-deny ingress and
+# allow only:
+# - the Tailscale Serve proxy in namespace `tailscale`
+#   (label tailscale.com/managed=true, parent-resource=s3), which
+#   forwards https://s3.tail797fc.ts.net to the `s3` service :7070
+# - host/health for kubelet http-get /_/health probes on :7070
+# The admin API on :7071 is intentionally not allowed from any pod:
+# `versitygw admin` is run via `kubectl exec` (localhost), not via the
+# network. Other cluster pods get connection timeout / blocked.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: s3
+  namespace: s3
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: s3
+      app.kubernetes.io/name: versitygw
+  enableDefaultDeny:
+    ingress: true
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: tailscale
+            tailscale.com/managed: "true"
+      toPorts:
+        - ports:
+            - port: "7070"
+              protocol: TCP
+    - fromEntities:
+        - host
+        - health
+      toPorts:
+        - ports:
+            - port: "7070"
+              protocol: TCP
