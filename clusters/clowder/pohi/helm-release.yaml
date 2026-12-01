@@ -49,9 +49,9 @@ spec:
     #   bucket. Ownership isolates buckets (user sees only owned buckets,
     #   root/admin see all). Admin API on 7071 (ClusterIP only, no LB/Tailscale
     #   exposure) for user/bucket management via `versitygw admin`.
-    # S3 is exposed via the Tailscale Ingress (ingress.yaml) plus the
-    # dedicated Cilium LB Service (lb.yaml, 192.168.100.212:7070, LAN-only
-    # Cilium CIDR policy: 192.168.0.0/16).
+    # S3 is exposed only via the Tailscale Ingress (ingress.yaml,
+    # https://pohi-s3.tail797fc.ts.net, HTTPS over WireGuard). No LAN LB,
+    # no public Gateway.
     iam:
       enabled: true
       type: internal
