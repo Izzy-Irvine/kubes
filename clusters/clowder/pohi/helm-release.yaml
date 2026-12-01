@@ -43,15 +43,21 @@ spec:
         args: /mnt/data
       port: 7070
       region: us-east-1
-    # Single user, single bucket (`pohi`, created via the S3 API). IAM,
-    # Admin API and WebUI stay off: minimal attack surface. S3 is exposed
-    # via the Tailscale Ingress (ingress.yaml) plus the dedicated Cilium LB
-    # Service (lb.yaml, 192.168.100.212:7070, LAN-only Cilium CIDR
-    # policy: 192.168.0.0/16). Enable if browser/user management is needed later.
+    # Multi-user IAM (internal flat-file on /mnt/iam, single replica):
+    # - root (versitygw-creds) for admin + existing `pohi` bucket
+    # - stalwart user -> `stalwart` bucket, opencloud user -> `opencloud`
+    #   bucket. Ownership isolates buckets (user sees only owned buckets,
+    #   root/admin see all). Admin API on 7071 (ClusterIP only, no LB/Tailscale
+    #   exposure) for user/bucket management via `versitygw admin`.
+    # S3 is exposed via the Tailscale Ingress (ingress.yaml) plus the
+    # dedicated Cilium LB Service (lb.yaml, 192.168.100.212:7070, LAN-only
+    # Cilium CIDR policy: 192.168.0.0/16).
     iam:
-      enabled: false
+      enabled: true
+      type: internal
     admin:
-      enabled: false
+      enabled: true
+      port: 7071
     webui:
       enabled: false
     website:
