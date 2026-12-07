@@ -43,7 +43,7 @@ spec:
     server:
       route:
         main:
-          enabled: true
+          enabled: false
           kind: HTTPRoute
           parentRefs:
             - name: public

@@ -18,7 +18,7 @@ spec:
           image: itzg/mc-monitor:0.17.1
           env:
             - name: EXPORT_SERVERS
-              value: beans.izzy.kiwi,ditchcraft.izzy.kiwi,turn-up.izzy.kiwi,hollowmere.izzy.kiwi
+              value: beans.izzy.kiwi,turn-up.izzy.kiwi,hollowmere.izzy.kiwi
           args:
             - export-for-prometheus
           ports:

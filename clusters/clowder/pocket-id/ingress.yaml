@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: auth
+  namespace: pocket-id
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: pocket-id
+      port:
+        name: http
+  tls:
+    - hosts:
+        - auth

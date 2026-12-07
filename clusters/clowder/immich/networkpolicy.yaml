@@ -12,9 +12,10 @@ spec:
       app.kubernetes.io/name: server
       app.kubernetes.io/instance: immich
   ingress:
-    # Public traffic via the Gateway.
-    - fromEntities:
-        - ingress
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: tailscale
+            tailscale.com/managed: "true"
       toPorts:
         - ports:
             - port: "2283"

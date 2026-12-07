@@ -64,28 +64,6 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https-ditchcraft
-      protocol: HTTPS
-      port: 443
-      hostname: ditchcraft.izzy.kiwi
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: ditchcraft-tls
-      allowedRoutes:
-        namespaces:
-          from: All
-    - name: https-public-certs
-      protocol: HTTPS
-      port: 443
-      hostname: public-certs.cult-flat.izzy.kiwi
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: public-certs-tls
-      allowedRoutes:
-        namespaces:
-          from: All
     - name: https-wellington-panorama
       protocol: HTTPS
       port: 443
@@ -108,17 +86,6 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https-photos
-      protocol: HTTPS
-      port: 443
-      hostname: photos.izzy.kiwi
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: photos-izzy-kiwi-tls
-      allowedRoutes:
-        namespaces:
-          from: All
     - name: https-oidc
       protocol: HTTPS
       port: 443
@@ -136,23 +103,6 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: oidc
-    - name: https-auth
-      protocol: HTTPS
-      port: 443
-      hostname: auth.izzy.kiwi
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: auth-izzy-kiwi-tls
-      allowedRoutes:
-        kinds:
-          - group: gateway.networking.k8s.io
-            kind: HTTPRoute
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: pocket-id
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -186,30 +136,6 @@ metadata:
 spec:
   secretName: flux-webhook-tls
   dnsNames: [flux-webhook.cult-flat.izzy.kiwi]
-  issuerRef:
-    kind: ClusterIssuer
-    name: dns-issuer
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ditchcraft-tls
-  namespace: ingress
-spec:
-  secretName: ditchcraft-tls
-  dnsNames: [ditchcraft.izzy.kiwi]
-  issuerRef:
-    kind: ClusterIssuer
-    name: dns-issuer
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: public-certs-tls
-  namespace: ingress
-spec:
-  secretName: public-certs-tls
-  dnsNames: [public-certs.cult-flat.izzy.kiwi]
   issuerRef:
     kind: ClusterIssuer
     name: dns-issuer
@@ -265,35 +191,11 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: photos-izzy-kiwi-tls
-  namespace: ingress
-spec:
-  secretName: photos-izzy-kiwi-tls
-  dnsNames: [photos.izzy.kiwi]
-  issuerRef:
-    kind: ClusterIssuer
-    name: dns-issuer
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
   name: oidc-izzy-kiwi-tls
   namespace: ingress
 spec:
   secretName: oidc-izzy-kiwi-tls
   dnsNames: [oidc.izzy.kiwi]
-  issuerRef:
-    kind: ClusterIssuer
-    name: dns-issuer
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: auth-izzy-kiwi-tls
-  namespace: ingress
-spec:
-  secretName: auth-izzy-kiwi-tls
-  dnsNames: [auth.izzy.kiwi]
   issuerRef:
     kind: ClusterIssuer
     name: dns-issuer

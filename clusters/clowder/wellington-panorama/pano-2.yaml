@@ -5,7 +5,7 @@ metadata:
   name: wellington-panorama-2
   namespace: wellington-panorama
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: wellington-panorama-2

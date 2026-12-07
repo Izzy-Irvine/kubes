@@ -19,3 +19,13 @@ spec:
     bungeecordPlugins:
       download: https://saggyresourcepack.blob.core.windows.net/www/BeansGameManager-1.0.jar
     lobbyAddress: "lobby"
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: beans
+            patch: |
+              - op: replace
+                path: /spec/replicas
+                value: 0

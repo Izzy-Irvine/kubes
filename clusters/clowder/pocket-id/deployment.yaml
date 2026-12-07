@@ -39,7 +39,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_URL
-              value: https://auth.izzy.kiwi
+              value: https://auth.tail797fc.ts.net
             # The Gateway dataplane runs as a pod in the cluster pod CIDR, so
             # that pod is the source address Pocket ID sees.
             - name: TRUST_PROXY
