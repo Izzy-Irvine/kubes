@@ -1,11 +1,8 @@
-{ pkgs ? import <nixpkgs> {
-    config.allowUnfreePredicate = pkg: builtins.elem (builtins.parseDrvName pkg.name).name [ "terraform" ];
-  }
-}:
+{ pkgs ? import <nixpkgs> {} }:
 pkgs.mkShell {
     packages = with pkgs; [
+        opentofu
         talosctl
-        terraform
         argocd
         age
         sops
@@ -17,5 +14,6 @@ pkgs.mkShell {
         prometheus.cli
         apko
         grafana-loki
+        minio-warp
     ];
 }
