@@ -19,7 +19,10 @@ spec:
           - name: izzy-kiwi-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: website
     - name: https-new-odin-cards
       protocol: HTTPS
       port: 443
@@ -30,7 +33,10 @@ spec:
           - name: new-odin-cards-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: odin-2
     - name: https-old-odin-cards
       protocol: HTTPS
       port: 443
@@ -41,7 +47,10 @@ spec:
           - name: old-odin-cards-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: odin
     - name: https-global-jam-25
       protocol: HTTPS
       port: 443
@@ -52,7 +61,10 @@ spec:
           - name: global-jam-25-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: global-game-jam-2025
     - name: https-flux-webhook
       protocol: HTTPS
       port: 443
@@ -63,7 +75,10 @@ spec:
           - name: flux-webhook-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: flux-system
     - name: https-wellington-panorama
       protocol: HTTPS
       port: 443
@@ -74,7 +89,10 @@ spec:
           - name: wellington-panorama-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: wellington-panorama
     - name: https-wellington-panorama-2
       protocol: HTTPS
       port: 443
@@ -85,7 +103,10 @@ spec:
           - name: wellington-panorama-2-tls
       allowedRoutes:
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: wellington-panorama
     - name: https-oidc
       protocol: HTTPS
       port: 443

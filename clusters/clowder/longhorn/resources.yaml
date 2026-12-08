@@ -77,15 +77,10 @@ spec:
         additionalLabels:
           release: kube-prometheus-stack
     networkPolicies:
-      # 1.13.0's internal policy includes the V1 iSCSI initiator rule but still
-      # blocks cross-namespace metrics scraping unless the scraper is listed.
-      metricsScrapeSources:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: monitoring
-          podSelector:
-            matchLabels:
-              app.kubernetes.io/name: alloy-metrics
+      restrictInternalTraffic: true
+      # Port 9500 also serves the management API. The Cilium policy in
+      # networkpolicy.yaml permits the collector to GET /metrics only.
+      metricsScrapeSources: []
     csi:
       # We have no encrypted volumes or provisioner-side Secret parameters; the
       # default grant is cluster-wide get on Secrets.
