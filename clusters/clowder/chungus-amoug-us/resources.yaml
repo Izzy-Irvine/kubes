@@ -21,7 +21,8 @@ spec:
   values:
     replicaCount: 1
     image:
-      tag: java21
+      repository: itzg/minecraft-server
+      tag: java21@sha256:96d1da46d7b59bce34e86d527fdcfdc92a9636e83fbf94a3bb279de6ae07c17c
     minecraftServer:
       eula: "TRUE"
       type: FORGE

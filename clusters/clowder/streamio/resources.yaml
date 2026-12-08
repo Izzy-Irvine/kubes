@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: streamio
-          image: stremio/server:v4.21.1
+          image: stremio/server:v4.21.1@sha256:3dc145603defba397467b2a2aa2354be2da1f86585d4ab825a70bd72782f2ef4
           env:
             - name: NO_CORS
               value: "1"

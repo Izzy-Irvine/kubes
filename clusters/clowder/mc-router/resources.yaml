@@ -18,6 +18,9 @@ spec:
         name: minecraft-server-charts
         namespace: flux-system
   values:
+    image:
+      repository: itzg/mc-router
+      tag: latest@sha256:e2f002006d617b2df898c9beec963baa212c685aae1df83de5a13ebf5b5966c9
     podSecurityContext:
       fsGroup: 2000
     securityContext:

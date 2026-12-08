@@ -25,10 +25,9 @@ spec:
         - name: runner
           # The image also runs the jobs (host executor), so it includes
           # forgejo-runner, Nix, OpenTofu and the other CI tools.
-          # Pin the immutable tag produced by the Docker images workflow; bump
-          # it in the same commit after rebuilding tuhaha-ci so Flux rolls the
-          # pod. `latest` + IfNotPresent would silently keep running old code.
-          image: ghcr.io/izzy-irvine/tuhaha-ci:sha-7945479445d598f0340ef81619b69a4f0927d642
+          # Renovate advances the digest when the Docker images workflow
+          # publishes a new latest image; pulls always use this exact digest.
+          image: ghcr.io/izzy-irvine/tuhaha-ci:latest@sha256:dc5e5a42dbbefa89c074fb6a45f76707dfc7691dbc10c915e6f6263032dc1c21
           imagePullPolicy: IfNotPresent
           command:
             - forgejo-runner

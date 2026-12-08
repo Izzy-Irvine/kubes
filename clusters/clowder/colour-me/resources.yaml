@@ -26,7 +26,7 @@ spec:
         runAsUser: 1000
       containers:
       - name: colour-me
-        image: ghcr.io/izzy-irvine/colour-me:3
+        image: ghcr.io/izzy-irvine/colour-me:3@sha256:bf27054007d44ae5fbdaaf39ab1128590d2be8a6a88920800e24933c44dec618
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

@@ -58,7 +58,7 @@ spec:
     spec:
       containers:
         - name: ddns-route53
-          image: crazymax/ddns-route53:2.15.0
+          image: crazymax/ddns-route53:2.15.0@sha256:34edab2d59208f72e4f5ec6618e4347e1bfd751a66d3de8542cd64c2e2d3bac2
           env:
             - name: TZ
               value: Pacific/Auckland
