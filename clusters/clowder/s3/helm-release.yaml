@@ -27,7 +27,7 @@ spec:
     # Pinned image; the chart defaults to `latest`, which is not reproducible.
     image:
       repository: ghcr.io/versity/versitygw
-      tag: v1.11.0
+      tag: v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
       pullPolicy: IfNotPresent
     # POSIX backend is RWO-only, so one replica with Recreate; RollingUpdate
     # can deadlock waiting for the RWO volume to detach.
