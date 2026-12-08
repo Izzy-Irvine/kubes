@@ -24,7 +24,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: redis
-          image: redis
+          image: redis:latest@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
           securityContext: 
             capabilities:
               drop:

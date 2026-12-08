@@ -26,6 +26,14 @@ spec:
               kind: Deployment
               name: beans
             patch: |
-              - op: replace
-                path: /spec/replicas
-                value: 0
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: beans
+              spec:
+                replicas: 0
+                template:
+                  spec:
+                    containers:
+                      - name: beans
+                        image: itzg/bungeecord:latest@sha256:8e49050326bd8d588830cfd7fd0b9a92e3993259f93261d926266ec2ba4adde0

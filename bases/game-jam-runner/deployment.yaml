@@ -24,7 +24,7 @@ spec:
         fsGroup: 1001
       initContainers:
         - name: config-runner
-          image: ghcr.io/izzy-irvine/gha-runner
+          image: ghcr.io/izzy-irvine/gha-runner:latest@sha256:7bcb89b2d4a7bca7ba7042fe88fc8d6da860b7a07c30799a093f0668ecdb7999
           command:
             - bash
             - -c
@@ -54,7 +54,7 @@ spec:
                   name: runner-token # create me with a secret generator
       containers:
         - name: runner
-          image: ghcr.io/izzy-irvine/gha-runner
+          image: ghcr.io/izzy-irvine/gha-runner:latest@sha256:7bcb89b2d4a7bca7ba7042fe88fc8d6da860b7a07c30799a093f0668ecdb7999
           command: ['./run.sh']
           volumeMounts:
             - name: runner-config
@@ -86,7 +86,7 @@ spec:
             requests:
               memory: 300Mi
         - name: nginx
-          image: nginx
+          image: nginx:latest@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
           volumeMounts:
             - name: web
               mountPath: /usr/share/nginx/html

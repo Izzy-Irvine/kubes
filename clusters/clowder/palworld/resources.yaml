@@ -96,7 +96,7 @@ spec:
     spec:
       containers:
         - name: palworld
-          image: thijsvanloef/palworld-server-docker:v2.7.3
+          image: thijsvanloef/palworld-server-docker:v2.7.3@sha256:be3ad49e373045a7b60478fd8b7f7411c1e293713dfa4733e563e798f276d688
           resources:
             requests:
               memory: 4Gi
@@ -217,7 +217,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: kubectl
-              image: registry.k8s.io/kubectl:v1.32.3
+              image: registry.k8s.io/kubectl:v1.32.3@sha256:7041910d96190ea3950f3cac95732435e82b15c9439eabbd7a7fc48fb9ac60af
               imagePullPolicy: IfNotPresent
               command:
                 - kubectl

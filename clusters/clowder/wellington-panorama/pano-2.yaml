@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: wellington-panorama-2
-          image: ghcr.io/izzy-irvine/pano_viewer_2:latest
+          image: ghcr.io/izzy-irvine/pano_viewer_2:latest@sha256:9770a85898df95f8061843d8e2b534057e89536b269ff6feeddb0c7a79569038
           ports:
             - name: http
               containerPort: 8080
