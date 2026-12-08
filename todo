@@ -2,3 +2,5 @@ node-exporter on truenas
 send alertmanager alerts somewhere
 chaos testing
 HA network?
+Pocket ID follow-up: recover/enrol passkeys for auth.tail797fc.ts.net and update/test OIDC clients after the hostname migration
+Home Assistant: migrate Zigbee to device-scoped allocation, then remove privileged mode (see docs/security.md)
