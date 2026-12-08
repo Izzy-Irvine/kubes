@@ -16,6 +16,9 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: tailscale
             tailscale.com/managed: "true"
+            tailscale.com/parent-resource: photos
+            tailscale.com/parent-resource-ns: immich
+            tailscale.com/parent-resource-type: ingress
       toPorts:
         - ports:
             - port: "2283"

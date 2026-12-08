@@ -26,6 +26,9 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: tailscale
             tailscale.com/managed: "true"
+            tailscale.com/parent-resource: s3
+            tailscale.com/parent-resource-ns: s3
+            tailscale.com/parent-resource-type: ingress
       toPorts:
         - ports:
             - port: "7070"
