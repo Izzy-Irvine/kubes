@@ -12,7 +12,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: prometheus-community
-      version: 29.49.0
+      version: 31.0.1
   values:
     server:
       replicaCount: 1
