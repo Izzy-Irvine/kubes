@@ -33,7 +33,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: tailscale
-      version: 1.104.7
+      version: 1.106.5
   values:
     apiServerProxyConfig:
       mode: "true"
